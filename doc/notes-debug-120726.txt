@@ -1,0 +1,13 @@
+devel@pi5-90:~/dwtlift-pi/encode_decode $ gdb --args ./Encoder lena_rgb_64.bmp
+b lift_config	file dwtlift.c, line 887
+
+devel@pi5-90:~/dwtlift-pi/encode_decode $ gdb --args ./Encoder lena_rgb_64.bmp
+b opj_create_compress	file openjpeg.c, line 574
+
+devel@pi5-90:~/dwtlift-pi/encode_decode $ gdb --args ./Encoder lena_rgb_64.bmp
+b opj_j2k_setup_encoder	file j2k.c, line 6701
+
+devel@pi5-90:~/dwtlift-pi/encode_decode $ gdb --args ./Encoder lena_rgb_64.bmp
+b opj_calloc	opj_malloc.c, line 200
+
+ 
