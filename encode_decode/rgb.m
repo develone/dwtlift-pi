@@ -7,16 +7,16 @@ figure;
 imagesc(im1);
 colorbar
 colormap 'gray'
-title "Decoder red 06/14/26"
+title "Decoder red 12/08/26"
 
 figure;
 imagesc(im2);
 colorbar;
 colormap 'gray'
-title "Decoder green 06/14/26"
+title "Decoder green 12/08/26"
 
 figure;
 imagesc(im3);
 colorbar;
 colormap 'gray'
-title "Decoder blue 06/14/26"
+title "Decoder blue 12/08/26"
