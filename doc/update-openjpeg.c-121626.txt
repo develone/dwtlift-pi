@@ -1,0 +1,344 @@
+devel@pi5-80:~/dwtlift-pi/encode_decode/src $ git pull
+remote: Enumerating objects: 9, done.
+remote: Counting objects: 100% (9/9), done.
+remote: Compressing objects: 100% (1/1), done.
+remote: Total 5 (delta 4), reused 5 (delta 4), pack-reused 0 (from 0)
+Unpacking objects: 100% (5/5), 973 bytes | 162.00 KiB/s, done.
+From https://github.com/develone/dwtlift-pi
+   0e02d33..ffc24eb  main       -> origin/main
+Updating 0e02d33..ffc24eb
+error: Your local changes to the following files would be overwritten by merge:
+        encode_decode/src/openjpeg.c
+Please commit your changes or stash them before you merge.
+Aborting
+devel@pi5-80:~/dwtlift-pi/encode_decode/src $ mv openjpeg.c openjpeg.c.tmp
+devel@pi5-80:~/dwtlift-pi/encode_decode/src $ git pull
+Updating 0e02d33..ffc24eb
+Fast-forward
+ encode_decode/src/openjpeg.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+devel@pi5-80:~/dwtlift-pi/encode_decode/src $ make clean; make all; make openjp2 
+rm -f *.o libopenjp2.a libopenjp2_obj.txt libopenjp2.a.dis
+gcc -c -g -I. -Wall   -c -o bio.o bio.c
+gcc -c -g -I. -Wall   -c -o cio.o cio.c
+gcc -c -g -I. -Wall   -c -o dwt.o dwt.c
+gcc -c -g -I. -Wall   -c -o event.o event.c
+gcc -c -g -I. -Wall   -c -o function_list.o function_list.c
+gcc -c -g -I. -Wall   -c -o image.o image.c
+gcc -c -g -I. -Wall   -c -o invert.o invert.c
+gcc -c -g -I. -Wall   -c -o j2k.o j2k.c
+gcc -c -g -I. -Wall   -c -o jp2.o jp2.c
+gcc -c -g -I. -Wall   -c -o mct.o mct.c
+gcc -c -g -I. -Wall   -c -o mqc.o mqc.c
+gcc -c -g -I. -Wall   -c -o opj_clock.o opj_clock.c
+gcc -c -g -I. -Wall   -c -o opj_malloc.o opj_malloc.c
+gcc -c -g -I. -Wall   -c -o openjpeg.o openjpeg.c
+openjpeg.c: In function ‘opj_create_compress’:
+openjpeg.c:586:9: warning: statement will never be executed [-Wswitch-unreachable]
+  586 |         printf("In openjpeg opj_create_compress OPJ_CODEC_J2K\n");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+gcc -c -g -I. -Wall   -c -o pi.o pi.c
+gcc -c -g -I. -Wall   -c -o t1.o t1.c
+gcc -c -g -I. -Wall   -c -o rd-wr-ops.o rd-wr-ops.c
+rd-wr-ops.c: In function ‘rd_inps’:
+rd-wr-ops.c:11:20: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 2 has type ‘FILE *’ [-Wformat=]
+   11 |         printf("0x%x\n",inptr);
+      |                   ~^    ~~~~~
+      |                    |    |
+      |                    |    FILE *
+      |                    unsigned int
+rd-wr-ops.c:15:9: warning: this ‘else’ clause does not guard... [-Wmisleading-indentation]
+   15 |         else
+      |         ^~~~
+rd-wr-ops.c:17:17: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘else’
+   17 |                 printf("number read %d \n",num);
+      |                 ^~~~~~
+rd-wr-ops.c:30:31: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 3 has type ‘long unsigned int’ [-Wformat=]
+   30 |         printf("size of 0x%x %x \n",CR,sizeof(CR));
+      |                              ~^        ~~~~~~~~~~
+      |                               |        |
+      |                               |        long unsigned int
+      |                               unsigned int
+      |                              %lx
+rd-wr-ops.c:31:31: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 3 has type ‘long unsigned int’ [-Wformat=]
+   31 |         printf("size of 0x%x %x \n",enc,sizeof(enc));
+      |                              ~^         ~~~~~~~~~~~
+      |                               |         |
+      |                               |         long unsigned int
+      |                               unsigned int
+      |                              %lx
+rd-wr-ops.c:32:31: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 3 has type ‘long unsigned int’ [-Wformat=]
+   32 |         printf("size of 0x%x %x \n",x0,sizeof(x0));
+      |                              ~^        ~~~~~~~~~~
+      |                               |        |
+      |                               |        long unsigned int
+      |                               unsigned int
+      |                              %lx
+rd-wr-ops.c:33:31: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 3 has type ‘long unsigned int’ [-Wformat=]
+   33 |         printf("size of 0x%x %x \n",y0,sizeof(y0));
+      |                              ~^        ~~~~~~~~~~
+      |                               |        |
+      |                               |        long unsigned int
+      |                               unsigned int
+      |                              %lx
+rd-wr-ops.c:34:31: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 3 has type ‘long unsigned int’ [-Wformat=]
+   34 |         printf("size of 0x%x %x \n",x1,sizeof(x1));
+      |                              ~^        ~~~~~~~~~~
+      |                               |        |
+      |                               |        long unsigned int
+      |                               unsigned int
+      |                              %lx
+rd-wr-ops.c:35:31: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 3 has type ‘long unsigned int’ [-Wformat=]
+   35 |         printf("size of 0x%x %x \n",y1,sizeof(y1));
+      |                              ~^        ~~~~~~~~~~
+      |                               |        |
+      |                               |        long unsigned int
+      |                               unsigned int
+      |                              %lx
+rd-wr-ops.c: In function ‘wr_inps’:
+rd-wr-ops.c:51:31: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 3 has type ‘long unsigned int’ [-Wformat=]
+   51 |         printf("size of 0x%x %x \n",CR,sizeof(CR));
+      |                              ~^        ~~~~~~~~~~
+      |                               |        |
+      |                               |        long unsigned int
+      |                               unsigned int
+      |                              %lx
+rd-wr-ops.c:52:31: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 3 has type ‘long unsigned int’ [-Wformat=]
+   52 |         printf("size of 0x%x %x \n",enc,sizeof(enc));
+      |                              ~^         ~~~~~~~~~~~
+      |                               |         |
+      |                               |         long unsigned int
+      |                               unsigned int
+      |                              %lx
+rd-wr-ops.c:53:31: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 3 has type ‘long unsigned int’ [-Wformat=]
+   53 |         printf("size of 0x%x %x \n",x0,sizeof(x0));
+      |                              ~^        ~~~~~~~~~~
+      |                               |        |
+      |                               |        long unsigned int
+      |                               unsigned int
+      |                              %lx
+rd-wr-ops.c:54:31: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 3 has type ‘long unsigned int’ [-Wformat=]
+   54 |         printf("size of 0x%x %x \n",y0,sizeof(y0));
+      |                              ~^        ~~~~~~~~~~
+      |                               |        |
+      |                               |        long unsigned int
+      |                               unsigned int
+      |                              %lx
+rd-wr-ops.c:55:31: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 3 has type ‘long unsigned int’ [-Wformat=]
+   55 |         printf("size of 0x%x %x \n",x1,sizeof(x1));
+      |                              ~^        ~~~~~~~~~~
+      |                               |        |
+      |                               |        long unsigned int
+      |                               unsigned int
+      |                              %lx
+rd-wr-ops.c:56:31: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 3 has type ‘long unsigned int’ [-Wformat=]
+   56 |         printf("size of 0x%x %x \n",y1,sizeof(y1));
+      |                              ~^        ~~~~~~~~~~
+      |                               |        |
+      |                               |        long unsigned int
+      |                               unsigned int
+      |                              %lx
+rd-wr-ops.c:62:20: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 2 has type ‘FILE *’ [-Wformat=]
+   62 |         printf("0x%x\n",outptr);
+      |                   ~^    ~~~~~~
+      |                    |    |
+      |                    |    FILE *
+      |                    unsigned int
+rd-wr-ops.c:66:9: warning: this ‘else’ clause does not guard... [-Wmisleading-indentation]
+   66 |         else
+      |         ^~~~
+rd-wr-ops.c:68:17: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘else’
+   68 |                 printf("number read %d \n",num);
+      |                 ^~~~~~
+gcc -c -g -I. -Wall   -c -o t2.o t2.c
+gcc -c -g -I. -Wall   -c -o tcd.o tcd.c
+gcc -c -g -I. -Wall   -c -o tgt.o tgt.c
+gcc -c -g -I. -Wall   -c -o thread.o thread.c
+gcc -c -g -I. -Wall   -c -o dwtlift.o dwtlift.c
+dwtlift.c: In function ‘infile_format’:
+dwtlift.c:421:55: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 3 has type ‘FILE *’ [-Wformat=]
+  421 |                 printf("In infile_format %s reader 0x%x\n", fname,reader);
+      |                                                      ~^           ~~~~~~
+      |                                                       |           |
+      |                                                       |           FILE *
+      |                                                       unsigned int
+dwtlift.c:427:36: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 4 has type ‘FILE *’ [-Wformat=]
+  427 |         printf("%s l_nb_read %d 0x%x ",fname,l_nb_read,reader);
+      |                                   ~^                   ~~~~~~
+      |                                    |                   |
+      |                                    unsigned int        FILE *
+dwtlift.c: In function ‘decompress’:
+dwtlift.c:527:58: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 8 has type ‘OPJ_BYTE *’ {aka ‘unsigned char *’} [-Wformat=]
+  527 |                 printf("%d %d %d %d %s l_data_size %d 0x%x \n",da_x0,da_y0,da_x1,da_y1,input_file,l_max_data_size,l_data);
+      |                                                         ~^                                                        ~~~~~~
+      |                                                          |                                                        |
+      |                                                          unsigned int                                             OPJ_BYTE * {aka unsigned char *}
+      |                                                         %hhn
+dwtlift.c:571:29: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 2 has type ‘void **’ [-Wformat=]
+  571 |         printf("l_stream 0x%x\n", l_stream);
+      |                            ~^     ~~~~~~~~
+      |                             |     |
+      |                             |     void **
+      |                             unsigned int
+dwtlift.c:715:30: warning: pointer targets in assignment from ‘OPJ_BYTE *’ {aka ‘unsigned char *’} to ‘char *’ differ in signedness [-Wpointer-sign]
+  715 |                 r_decompress =  l_data;
+      |                              ^
+dwtlift.c:717:30: warning: pointer targets in assignment from ‘OPJ_BYTE *’ {aka ‘unsigned char *’} to ‘char *’ differ in signedness [-Wpointer-sign]
+  717 |                 g_decompress =  l_data+da_x1*da_y1+da_x1*da_y1;
+      |                              ^
+dwtlift.c:719:30: warning: pointer targets in assignment from ‘OPJ_BYTE *’ {aka ‘unsigned char *’} to ‘char *’ differ in signedness [-Wpointer-sign]
+  719 |                 b_decompress =  l_data+da_x1*da_y1;
+      |                              ^
+dwtlift.c: In function ‘octave_write_byte’:
+dwtlift.c:815:42: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 3 has type ‘char *’ [-Wformat=]
+  815 |         printf("file name %s data ptr 0x%x size %d \n",fn, d_ptr,sz);
+      |                                         ~^                 ~~~~~
+      |                                          |                 |
+      |                                          unsigned int      char *
+      |                                         %s
+dwtlift.c: In function ‘lift_config’:
+dwtlift.c:888:36: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 2 has type ‘struct CompressImage *’ [-Wformat=]
+  888 | printf("struct pointer passed s 0x%x \n",s);
+      |                                   ~^     ~
+      |                                    |     |
+      |                                    |     struct CompressImage *
+      |                                    unsigned int
+dwtlift.c:909:27: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 2 has type ‘char *’ [-Wformat=]
+  909 | printf("data bufferptr 0x%x first byte %d \n",bufferptr, *bufferptr);
+      |                          ~^                   ~~~~~~~~~
+      |                           |                   |
+      |                           unsigned int        char *
+      |                          %s
+dwtlift.c:915:34: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 2 has type ‘char *’ [-Wformat=]
+  915 |         printf("pointer passed  %x ",bufferptr);
+      |                                 ~^   ~~~~~~~~~
+      |                                  |   |
+      |                                  |   char *
+      |                                  unsigned int
+      |                                 %s
+dwtlift.c:1083:11: warning: pointer targets in assignment from ‘OPJ_BYTE *’ {aka ‘unsigned char *’} to ‘char *’ differ in signedness [-Wpointer-sign]
+ 1083 |         b = l_data+(imgsz/3);
+      |           ^
+dwtlift.c:1084:11: warning: pointer targets in assignment from ‘OPJ_BYTE *’ {aka ‘unsigned char *’} to ‘char *’ differ in signedness [-Wpointer-sign]
+ 1084 |         g = l_data+(imgsz/3*2);
+      |           ^
+dwtlift.c:1085:11: warning: pointer targets in assignment from ‘OPJ_BYTE *’ {aka ‘unsigned char *’} to ‘char *’ differ in signedness [-Wpointer-sign]
+ 1085 |         r = l_data;
+      |           ^
+dwtlift.c:1135:17: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 1135 |         lclip = (char *)*bufferptr;
+      |                 ^
+dwtlift.c:919:13: warning: variable ‘TopDown’ set but not used [-Wunused-but-set-variable]
+  919 |         int TopDown,plot;
+      |             ^~~~~~~
+dwtlift.c:911:29: warning: unused variable ‘host’ [-Wunused-variable]
+  911 |         struct GPU_FFT_HOST host;
+      |                             ^~~~
+ar rcs libopenjp2.a bio.o cio.o dwt.o event.o function_list.o image.o invert.o  j2k.o jp2.o mct.o mqc.o opj_clock.o opj_malloc.o openjpeg.o pi.o t1.o rd-wr-ops.o t2.o tcd.o  tgt.o thread.o  openjpeg.o  dwtlift.o
+ar t libopenjp2.a > libopenjp2_obj.txt
+objdump -d libopenjp2.a > libopenjp2.a.dis
+cp libopenjp2.a ../
+devel@pi5-80:~/dwtlift-pi/encode_decode/src $ cd ..
+devel@pi5-80:~/dwtlift-pi/encode_decode $ make clean ; make all ; make Encoder ; make Decoder 
+rm -f *.o  Encoder Decoder
+gcc -c -g -I.     -c -o Encoder.o Encoder.c
+gcc -c -g -I.     -c -o Decoder.o Decoder.c
+gcc Encoder.o -L. -lopenjp2 -lm -o Encoder
+gcc  Decoder.o -L. -lopenjp2 -lm -o Decoder
+devel@pi5-80:~/dwtlift-pi/encode_decode $ ./Encoder lena_rgb_32.bmp 
+opening fname = lena_rgb_32.bmp  in 0x61ad02a0 
+hp 0x61ad0890 *hp 0xd3565dd0 
+number of header points 1 
+n 1 
+s1.wim 32 s1.him 32 
+s1.bpp 24 
+s1.imgsz 3072 
+Allocating memory for data
+s1.bufferptr 0x61ad18c0    
+number of data points 3072 
+loop 0 data 55 data 85 
+s1.bufferptr 0x61ad18c0 *s1.bufferptr 0x55 
+loop 1 data 41 data 65 
+s1.bufferptr 0x61ad18c1 *s1.bufferptr 0x41 
+loop 2 data 75 data 117 
+s1.bufferptr 0x61ad18c2 *s1.bufferptr 0x75 
+loop 3 data 99 data 153 
+s1.bufferptr 0x61ad18c3 *s1.bufferptr 0x99 
+loop 4 data a3 data 163 
+s1.bufferptr 0x61ad18c4 *s1.bufferptr 0xa3 
+loop 5 data c9 data 201 
+s1.bufferptr 0x61ad18c5 *s1.bufferptr 0xc9 
+loop 6 data 70 data 112 
+s1.bufferptr 0x61ad18c6 *s1.bufferptr 0x70 
+loop 7 data 87 data 135 
+s1.bufferptr 0x61ad18c7 *s1.bufferptr 0x87 
+s1,bufferptr 0x61ad18c0 *s1.bufferptr 0x55 
+s1 0x41390168 
+s1.dec 6 
+s1.enc 1 
+s1.TCP_DISTORATIO 60 
+s1.CR 25 
+s1.flg 1 
+s1.bpp 24 
+s1.imgsz 3072 
+s1.him 32 
+s1.wim 32 
+s1.*bufferptr  0x61ad18c0 
+calling lift_config
+In lift_config 
+struct pointer passed s 0x41390168 
+dec 6 enc 1 TCP_DISTORATIO 60 
+bpp 24 flg 1 
+him 32 wim 32 
+CR 25 imgsz 3072
+If lena_rgb_256.bmp the value displayed next should 56 
+data bufferptr 0x61ad18c0 first byte 85 
+Hello Ultibo from C!! Called by Pascal size 3072 pointer passed  61ad18c0 starting compression: 0 seconds 0 useconds 0 
+in lift_config dec 6 enc 1 distoratio 60 bpp 24 CR 25 flg 1 him wim 3232
+decomp 6 encode 1 
+In lift_config first byte 0x55
+bpp 24
+width 32 height 32 
+l_nb_tiles 1 l_data_size 3072 
+0x55 0x41 0x75
+In test_tile_encoder creating J2k
+In openjpeg opj_create_compress
+In openjpeg *l_codec = 0
+In openjpeg opj_create_compress
+ p_format 0x0 Compression time: 174 seconds 0 useconds 174 starting openjpeg
+[INFO] tile number 1 / 1
+Compression time: 5198 seconds 0 useconds 5198 
+back from lift_config
+free(): invalid next size (fast)
+Aborted
+devel@pi5-80:~/dwtlift-pi/encode_decode $ ./Decoder 32 32 test.j2k 
+da_x1 32 da_y1 32 
+fname test.j2k 
+address of argv[3] 0xf7eafa50 
+da_x0 = 0 da_y0 = 0 da_x1 = 32 da_y1 = 32
+*ff = 0x74 ff_in= test.j2k
+calling decom_test
+In decom_test called by C myTTDecoder.c test.j2k 0 0 32 32 test.j2k
+In decompress
+0 0 32 32 test.j2k l_data_size 3072 0x6cca06b0 
+Start decompression: -1797597537 seconds -1797436977 useconds -160560 starting openjpeg
+l_stream 0x6cca14a0
+In infile_format test.j2k reader 0x6cca2530
+test.j2k l_nb_read 12 0x6cca2530 0xff 0x4f 0xff 0x51 0x0 0x2f 0x0 0x0 0x0 0x0 0x0 0x20 
+[INFO] Start to read j2k main header (0).
+[INFO] Main header has been correctly decoded.
+[INFO] Setting decoding area to 0,0,32,32
+[INFO] Header of tile 1 / 1 has been read.
+Decompression time: 1132 seconds 0 useconds 1132 
+start writing: -8 seconds 0 useconds -8 starting openjpeg
+file name red data ptr 0x6cca06b0 size 1024 
+file name green data ptr 0x6cca0eb0 size 1024 
+file name blue data ptr 0x6cca0ab0 size 1024 
+WR imagesize = 0xc00 
+Wr bpp = 24 
+Wr xresolution = 2835 yresolution 2835 
+File writes: 2617 seconds 0 useconds 2617 starting openjpeg
+devel@pi5-80:~/dwtlift-pi/encode_decode $ ls -la test.j2k test_wr.bmp 
+-rw-r--r-- 1 devel devel 2529 Dec 16 11:02 test.j2k
+-rw-r--r-- 1 devel devel 3194 Dec 16 11:02 test_wr.bmp
+
